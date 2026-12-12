@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame&Fable</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="toggle">
+    <button class="glass active">Movies</button>
+    <button class="glass">Shows</button>
+  </nav>
+
+  <main class="hero">
+    <h1>Frame & Fable</h1>
+    <p>Tell us your mood. We'll find your film.</p>
+  </main>
+
+  <div class="stage">
+    <button class="arrow left glass" id="prev">‹</button>
+    <section class="carousel" id="carousel"></section>
+    <button class="arrow right glass" id="next">›</button>
+  </div>
+
+  <form class="search">
+    <input type="text" placeholder="I want a thriller with mystery...">
+    <button type="submit">➤</button>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>

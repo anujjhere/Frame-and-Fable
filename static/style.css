@@ -1,0 +1,176 @@
+/* ---------- Page ---------- */
+h1 {
+    font-family: 'Great Vibes', cursive;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+  color: white;
+  background:radial-gradient(
+             ellipse 65% 75% at 50% -5%,
+            #A3131B 0%,
+            #57090D 40%,
+            transparent 100%
+        ),
+        #050505;
+
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ---------- Glass effect (shared) ---------- */
+.glass, .search, .card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Movies / Shows toggle ---------- */
+.toggle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+.toggle button {
+  padding: 8px 20px;
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.toggle .active { background: rgba(224, 36, 58, 0.5); }
+
+/* ---------- Title area ---------- */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.hero p { color: #8a8690; }
+
+/* ---------- Stage (carousel + arrows) ---------- */
+.stage { position: relative; margin-top: auto; }
+
+.arrow {
+  position: absolute;
+  top: 423px;               /* lines up with the middle of the circles */
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 20;
+}
+.arrow.left  { left: 16px; }
+.arrow.right { right: 16px; }
+
+/* hide arrows on the home screen, before any search */
+.stage:has(.carousel:empty) .arrow { display: none; }
+
+/* ---------- Circles carousel ---------- */
+.carousel {
+  display: flex;
+  justify-content: safe center;
+  gap: 28px;
+  padding: 400px 110px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.carousel:empty { display: none; }
+
+.movie {
+  position: relative;
+  flex: 0 0 90px;
+}
+
+.dot {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.movie:hover .dot {
+  transform: scale(1.15);
+  box-shadow: 0 0 25px #e0243a;
+}
+
+/* ---------- Popup card ---------- */
+.card {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  width: 240px;
+  padding: 14px;
+  text-align: center;
+  transform: translateX(-50%) translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 10;
+}
+.movie:hover .card {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.card h3 { margin: 10px 0 6px; }
+.card p { color: #cfcbd4; font-size: 13px; }
+
+.rating {
+  background: #f5c518;
+  color: black;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ---------- Search bar ---------- */
+.search {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 48px));
+  margin: 24px auto;
+  padding: 8px 8px 8px 20px;
+  border-radius: 40px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+}
+.search button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(224, 36, 58, 0.75);
+  color: white;
+  cursor: pointer;
+}
